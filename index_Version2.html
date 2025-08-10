@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>موقع جنا لتقييم الدكاترة</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #6c4fa2, #110f1b 70%);
+      color: white;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      direction: rtl;
+      position: relative;
+    }
+    .hidden { display: none !important; }
+    .centered {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      width: 100vw;
+    }
+    .box {
+      background: rgba(255,255,255,0.07);
+      border-radius: 16px;
+      box-shadow: 0 0 18px #6c4fa233;
+      text-align: center;
+      width: 380px;
+      max-width: 98vw;
+      margin: 25px auto;
+      padding: 32px 24px 22px 24px;
+    }
+    h1, h2 {
+      color: #ffe27b;
+      margin-bottom: 18px;
+      font-weight: bold;
+    }
+    h1 { font-size: 2em; }
+    h2 { font-size: 1.25em; }
+    .error, .success { font-size: 1em; margin-top: 10px; min-height: 24px; display: block; text-align: center;}
+    .error { color: #ff4343;}
+    .success { color: #43ff7b;}
+    .note { color: #e0ddff; font-size: 0.95em; margin-top: 10px;}
+    input, button, select, textarea {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.05em;
+      font-family: 'Cairo', sans-serif;
+      box-sizing: border-box;
+    }
+    input, select, textarea {
+      background: #f7f3ff;
+      color: #222;
+      text-align: right;
+    }
+    button {
+      background: #8e44ad;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #732d91;
+    }
+    .specialty-btn, .dept-btn {
+      background: #8e44ad;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 0;
+      width: 90%;
+      font-size: 1.13em;
+      font-weight: bold;
+      margin: 8px 0;
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: 0 2px 8px #6c4fa288;
+    }
+    .specialty-btn:hover, .dept-btn:hover {
+      background: #732d91;
+      color: #ffe27b;
+    }
+    .admin-section {
+      background: rgba(255,255,255,0.12);
+      border-radius: 16px;
+      box-shadow: 0 0 18px #ffe27b44;
+      margin-top: 16px;
+      padding: 24px 18px 18px 18px;
+    }
+    .users-list, .doctors-list {
+      background: #fff;
+      color: #222;
+      border-radius: 8px;
+      padding: 12px 10px;
+      margin-top: 8px;
+      text-align: right;
+      font-size: 1em;
+    }
+    .user-item {
+      border-bottom: 1px solid #e4e4fa;
+      padding: 5px 0;
+      position: relative;
+    }
+    .user-item:last-child { border-bottom: none;}
+    .user-del-btn {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      background: #ff4343;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 1.3em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .user-del-btn:hover { background: #d90429; }
+    .doctor-item {
+      border-bottom: 1px solid #e4e4fa;
+      padding: 12px 0 8px 0;
+      margin-bottom: 9px;
+      position: relative;
+    }
+    .doctor-item:last-child { border-bottom: none;}
+    .doctor-actions {
+      position: absolute;
+      left: 10px;
+      top: 10px;
+    }
+    .doctor-stars {
+      color: #ffe27b;
+      font-size: 1.13em;
+      margin: 0 3px;
+      letter-spacing: 2px;
+    }
+    .reviews-list {
+      background: #f7f3ff;
+      color: #222;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin: 8px 0;
+      text-align: right;
+      font-size: 0.99em;
+    }
+    .review-item {
+      border-bottom: 1px solid #e4e4fa;
+      padding: 6px 0;
+      position: relative;
+    }
+    .review-item:last-child { border-bottom: none;}
+    .review-del-btn {
+      position: absolute;
+      left: 7px;
+      top: 7px;
+      background: #ff4343;
+      color: #fff;
+      border:none;
+      border-radius:6px;
+      font-size:0.98em;
+      padding:2px 8px;
+      cursor:pointer;
+    }
+    .review-del-btn:hover { background: #d90429; }
+    .edit-box {
+      background: #fff8e2;
+      color: #222;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 7px;
+      margin-bottom: 5px;
+      font-size: 0.98em;
+    }
+    .stars-select {
+      width: auto;
+      display: inline-block;
+      font-size: 1.13em;
+      margin-right: 5px;
+      margin-left: 5px;
+      background: #fff;
+      color: #8e44ad;
+      border: 1px solid #ccc;
+    }
+    .add-review-box { margin-top: 12px; background: #f7f3ff; color: #222; border-radius: 10px; padding: 10px; }
+    @media(max-width: 480px) {
+      .box { width: 98vw; padding: 18px 3vw; }
+      .admin-section { padding: 14px 3vw; }
+      h1 { font-size: 1.2em; }
+    }
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: rgba(30,25,60,0.85);
+      color: #ffe27b;
+      text-align: center;
+      padding: 10px 0 8px 0;
+      font-size: 1em;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      z-index: 99;
+    }
+  </style>
+</head>
+<body>
+  <!-- ترحيب -->
+  <div id="welcome" class="centered">
+    <div class="box">
+      <h1>أهلاً وسهلاً بكم في موقع جنا لتقييم الدكاترة</h1>
+      <p>
+        أنا جنا، أرحب بكم في موقعي.<br>
+        هنا تستطيعون اختيار تخصصكم وقسم الدكاترة أو الدكتورات وتقييم الدكاترة ومشاهدة التقييمات.<br>
+        سجلوا دخولكم وابدأوا رحلتكم معنا.
+      </p>
+    </div>
+  </div>
+  <!-- تسجيل الدخول -->
+  <div id="loginDiv" class="centered hidden">
+    <div class="box">
+      <h2>تسجيل الدخول</h2>
+      <form id="loginForm" autocomplete="off">
+        <input type="text" id="username" placeholder="اسم المستخدم" required>
+        <input type="password" id="password" placeholder="كلمة السر" required>
+        <button type="submit" id="loginBtn">دخول</button>
+        <span id="error" class="error"></span>
+        <span id="success" class="success"></span>
+      </form>
+      <p class="note">أدخل اسم المستخدم وكلمة السر فقط</p>
+    </div>
+  </div>
+  <!-- لوحة الأدمن -->
+  <div id="adminPanel" class="centered hidden">
+    <div class="box">
+      <h2>لوحة تحكم الأدمن</h2>
+      <div class="admin-section">
+        <p>مرحباً جنا! يمكنك تعديل محتوى الموقع، إضافة/تعديل الدكاترة، واستقبال رسائل الزوار هنا.</p>
+        <textarea id="siteWelcome" rows="2" style="margin-bottom:8px;" placeholder="نص الترحيب في الصفحة الرئيسية"></textarea>
+        <button onclick="saveWelcome()">تعديل الترحيب</button>
+        <span id="adminSuccess" class="success"></span>
+      </div>
+      <div class="admin-section">
+        <div style="margin-bottom:10px; font-weight:bold; color:#8e44ad;">المستخدمون الذين دخلوا الموقع:</div>
+        <div id="usersList" class="users-list"></div>
+        <button onclick="deleteAllUsers()" style="background:#ff4343; margin-top:8px;">حذف جميع الزوار</button>
+      </div>
+      <div class="admin-section">
+        <div style="margin-bottom:10px; font-weight:bold; color:#8e44ad;">إضافة دكاترة/دكتورات دفعة واحدة:</div>
+        <form id="addDoctorsBatchForm">
+          <textarea id="doctorsBatchNames" rows="8" placeholder="مثال:&#10;نصرت - شرحها ممتاز، تربط الشرح بالاختبار وتوضح المهم. أسلوبها مريح ومتفاهمة جداً. الدرجات تعطي حقك بالضبط. من أفضل الدكتورات."></textarea>
+          <select id="doctorDeptBatch">
+            <option value="الدكتورات">الدكتورات</option>
+            <option value="الدكاترة">الدكاترة</option>
+          </select>
+          <select id="doctorSpecBatch">
+            <option value="علوم الحاسب">علوم الحاسب</option>
+            <option value="تقنية المعلومات">تقنية المعلومات</option>
+            <option value="الهندسة العامة">الهندسة العامة</option>
+            <option value="المسار الصحي">المسار الصحي</option>
+            <option value="العلوم">العلوم</option>
+          </select>
+          <button type="submit">إضافة الدكاترة</button>
+          <span id="addDoctorsBatchSuccess" class="success"></span>
+        </form>
+        <button onclick="deleteAllDoctors()" style="background:#ff4343; margin:8px 0;">حذف جميع الدكاترة</button>
+        <div style="margin:18px 0 8px 0; font-weight:bold; color:#8e44ad;">قائمة الدكاترة:</div>
+        <div id="doctorsAdminList" class="doctors-list"></div>
+      </div>
+      <button onclick="logout()" style="margin-top:18px;">تسجيل خروج</button>
+    </div>
+  </div>
+  <!-- اختيار التخصص -->
+  <div id="specialtyDiv" class="centered hidden">
+    <div class="box">
+      <h2>اختر تخصصك</h2>
+      <div>
+        <button class="specialty-btn" onclick="selectSpecialty('علوم الحاسب')">علوم الحاسب</button>
+        <button class="specialty-btn" onclick="selectSpecialty('تقنية المعلومات')">تقنية المعلومات</button>
+        <button class="specialty-btn" onclick="selectSpecialty('الهندسة العامة')">الهندسة العامة</button>
+        <button class="specialty-btn" onclick="selectSpecialty('المسار الصحي')">المسار الصحي</button>
+        <button class="specialty-btn" onclick="selectSpecialty('العلوم')">العلوم</button>
+      </div>
+      <button onclick="backLogin()" style="margin-top:18px;">رجوع</button>
+    </div>
+  </div>
+  <!-- اختيار القسم -->
+  <div id="departmentDiv" class="centered hidden">
+    <div class="box">
+      <h2>اختيار القسم</h2>
+      <p>
+        اختر القسم المناسب لتقييم أو مشاهدة تقييمات الدكاترة والدكتورات في تخصصك.
+      </p>
+      <div>
+        <button class="dept-btn" onclick="selectDept('الدكاترة')">قسم الدكاترة</button>
+        <button class="dept-btn" onclick="selectDept('الدكتورات')">قسم الدكتورات</button>
+      </div>
+      <button onclick="backSpecialty()" style="margin-top:18px;">رجوع</button>
+    </div>
+  </div>
+  <!-- قائمة الدكاترة للمستخدم وتقييمهم -->
+  <div id="doctorsDiv" class="centered hidden">
+    <div class="box">
+      <h2>دكاترة القسم</h2>
+      <div id="doctorsUserList" class="doctors-list"></div>
+      <button onclick="backDept()" style="margin-top:18px;">رجوع</button>
+    </div>
+  </div>
+  <!-- الحقوق -->
+  <footer>
+    جميع الحقوق محفوظة &copy; جنا 2025
+  </footer>
+  <script>
+    // شاشة البداية ثم تسجيل الدخول
+    setTimeout(() => {
+      document.getElementById('welcome').classList.add('hidden');
+      document.getElementById('loginDiv').classList.remove('hidden');
+    }, 2500);
+
+    // متغيرات الجلسة
+    let isAdmin = false;
+    let user = "";
+    let specialty = "";
+    let dept = "";
+
+    // تسجيل الدخول
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const error = document.getElementById("error");
+      const success = document.getElementById("success");
+      error.textContent = "";
+      success.textContent = "";
+
+      if (!username) {
+        error.textContent = "اسم المستخدم إجباري.";
+        return;
+      }
+      if (!password || password.length < 4) {
+        error.textContent = "كلمة السر يجب أن تكون 4 أحرف أو أكثر.";
+        return;
+      }
+      // حفظ المستخدم في قائمة الزوار (باستثناء جنا)
+      if(username !== "jana") {
+        let users = JSON.parse(localStorage.getItem("users") || "[]");
+        if(!users.find(u=>u.name===username)) {
+          users.push({name: username, date: new Date().toLocaleString()});
+          localStorage.setItem("users", JSON.stringify(users));
+        }
+      }
+      if (username === "jana" && password === "400170") {
+        isAdmin = true;
+        user = "jana";
+        document.getElementById('loginDiv').classList.add('hidden');
+        document.getElementById('adminPanel').classList.remove('hidden');
+        // جلب الترحيب لو سبق وعدلتيه
+        document.getElementById('siteWelcome').value = localStorage.getItem('siteWelcome') || '';
+        showUsers();
+        showDoctorsAdmin();
+        return;
+      }
+      // المستخدم العادي
+      isAdmin = false;
+      user = username;
+      success.textContent = "تم الدخول بنجاح!";
+      setTimeout(function(){
+        success.textContent = "";
+        document.getElementById('loginDiv').classList.add('hidden');
+        document.getElementById('specialtyDiv').classList.remove('hidden');
+      }, 700);
+    });
+
+    // اختيار التخصص
+    function selectSpecialty(spec) {
+      specialty = spec;
+      document.getElementById('specialtyDiv').classList.add('hidden');
+      document.getElementById('departmentDiv').classList.remove('hidden');
+    }
+    function backLogin() {
+      document.getElementById('specialtyDiv').classList.add('hidden');
+      document.getElementById('loginDiv').classList.remove('hidden');
+    }
+
+    // اختيار القسم
+    function selectDept(d) {
+      dept = d;
+      document.getElementById('departmentDiv').classList.add('hidden');
+      document.getElementById('doctorsDiv').classList.remove('hidden');
+      showDoctorsUser();
+    }
+    function backSpecialty() {
+      document.getElementById('departmentDiv').classList.add('hidden');
+      document.getElementById('specialtyDiv').classList.remove('hidden');
+    }
+    function backDept() {
+      document.getElementById('doctorsDiv').classList.add('hidden');
+      document.getElementById('departmentDiv').classList.remove('hidden');
+    }
+
+    // لوحة الأدمن - تعديل نص الترحيب
+    function saveWelcome() {
+      const txt = document.getElementById('siteWelcome').value.trim();
+      localStorage.setItem('siteWelcome', txt);
+      document.getElementById('adminSuccess').textContent = "تم حفظ التعديل!";
+      setTimeout(()=>{ document.getElementById('adminSuccess').textContent = ""; }, 1200);
+      document.querySelector("#welcome p").textContent = txt || "أنا جنا، أرحب بكم في موقعي.<br>هنا تستطيعون اختيار تخصصكم وقسم الدكاترة أو الدكتورات وتقييم الدكاترة ومشاهدة التقييمات.<br>سجلوا دخولكم وابدأوا رحلتكم معنا.";
+    }
+
+    // عرض المستخدمين للأدمن
+    function showUsers() {
+      let users = JSON.parse(localStorage.getItem("users") || "[]");
+      let html = "";
+      if(users.length == 0) html = "<div>لا يوجد زوار بعد.</div>";
+      else {
+        users.slice().reverse().forEach(u=>{
+          html += `<div class="user-item">
+            <b>${u.name}</b> <span style="color:#888;font-size:0.92em;">(${u.date})</span>
+            <button class="user-del-btn" onclick="deleteUser('${u.name}')" title="حذف المستخدم">🗑️</button>
+          </div>`;
+        });
+      }
+      document.getElementById('usersList').innerHTML = html;
+    }
+    function deleteUser(name) {
+      let users = JSON.parse(localStorage.getItem("users") || "[]");
+      users = users.filter(u=>u.name!==name);
+      localStorage.setItem("users", JSON.stringify(users));
+      showUsers();
+    }
+    function deleteAllUsers() {
+      if(confirm("هل أنت متأكد من حذف جميع الزوار؟")) {
+        localStorage.setItem("users", "[]");
+        showUsers();
+      }
+    }
+
+    // دكاترة (إدخال وتعديل وحذف)
+    function getDoctors() {
+      return JSON.parse(localStorage.getItem("doctors") || "[]");
+    }
+    function saveDoctors(arr) {
+      localStorage.setItem("doctors", JSON.stringify(arr));
+    }
+    // إضافة دفعة دكاترة/دكتورات مع وصف
+    document.getElementById("addDoctorsBatchForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const namesWithDesc = document.getElementById("doctorsBatchNames").value.trim().split('\n').map(x=>x.trim()).filter(x=>x);
+      const dept = document.getElementById("doctorDeptBatch").value;
+      const spec = document.getElementById("doctorSpecBatch").value;
+      let doctors = getDoctors();
+      let added = 0;
+      namesWithDesc.forEach(line=>{
+        let [name, ...descArr] = line.split('-');
+        name = name.trim();
+        let desc = descArr.join('-').trim();
+        if(!doctors.find(d=>d.name===name && d.dept===dept && d.specialty===spec)) {
+          doctors.push({
+            id: Date.now() + Math.floor(Math.random()*10000),
+            name,
+            dept,
+            specialty: spec,
+            desc,
+            stars: 0,
+            note: "",
+            reviews: []
+          });
+          added++;
+        }
+      });
+      saveDoctors(doctors);
+      document.getElementById("doctorsBatchNames").value = "";
+      document.getElementById("addDoctorsBatchSuccess").textContent = added ? `تمت الإضافة (${added})` : "لا يوجد أسماء جديدة.";
+      showDoctorsAdmin();
+      setTimeout(()=>{document.getElementById("addDoctorsBatchSuccess").textContent="";},1300);
+    });
+    // حذف جميع الدكاترة
+    function deleteAllDoctors() {
+      if(confirm("هل أنت متأكد من حذف جميع الدكاترة؟")) {
+        saveDoctors([]);
+        showDoctorsAdmin();
+      }
+    }
+    // عرض وتعديل الدكاترة للأدمن
+    function showDoctorsAdmin() {
+      let doctors = getDoctors();
+      let html = "";
+      if(doctors.length==0) html = "<div>لا يوجد دكاترة بعد.</div>";
+      else {
+        doctors.slice().reverse().forEach(doc=>{
+          html += `<div class="doctor-item">
+            <b>${doc.name}</b> <span style="color:#8e44ad;font-size:0.95em;">(${doc.dept} - ${doc.specialty})</span>
+            <div class="doctor-stars">${renderStars(doc.stars)}</div>
+            <div><span style="color:#444">شرح:</span> ${doc.desc||"-"}</div>
+            <div><span style="color:#444">ملاحظة:</span> ${doc.note||"-"}</div>
+            <div class="doctor-actions">
+              <button onclick="editDoctor(${doc.id})">تعديل</button>
+              <button onclick="deleteDoctor(${doc.id})" style="background:#ff4343;">حذف</button>
+            </div>
+            <div style="margin-top:10px;">
+              <span style="color:#888;">تقييمات المستخدمين:</span>
+              ${renderReviews(doc.reviews, true, doc.id)}
+            </div>
+          </div>`;
+        });
+      }
+      document.getElementById('doctorsAdminList').innerHTML = html;
+    }
+    // تعديل دكتور
+    function editDoctor(id) {
+      let doctors = getDoctors();
+      let doc = doctors.find(d=>d.id==id);
+      if(!doc) return;
+      let html = `
+      <div class="edit-box" id="editBox${id}">
+        <label>شرح:</label><br>
+        <textarea id="editDesc${id}" rows="1">${doc.desc||""}</textarea><br>
+        <label>عدد النجوم:</label>
+        <select id="editStars${id}" class="stars-select">
+          <option value="0">0</option>
+          <option value="1">⭐</option>
+          <option value="2">⭐⭐</option>
+          <option value="3">⭐⭐⭐</option>
+          <option value="4">⭐⭐⭐⭐</option>
+          <option value="5">⭐⭐⭐⭐⭐</option>
+        </select><br>
+        <label>ملاحظة:</label><br>
+        <textarea id="editNote${id}" rows="1">${doc.note||""}</textarea><br>
+        <button onclick="saveEditDoctor(${id})">حفظ التعديل</button>
+        <button onclick="cancelEditDoctor(${id})" style="background:#ff4343;">إلغاء</button>
+      </div>`;
+      let el = document.getElementById('doctorsAdminList');
+      el.querySelectorAll('.edit-box').forEach(e=>e.remove());
+      let parent = el.querySelector(`[onclick="editDoctor(${id})"]`).parentElement.parentElement;
+      parent.insertAdjacentHTML("beforeend", html);
+      document.getElementById(`editStars${id}`).value = doc.stars;
+    }
+    function saveEditDoctor(id) {
+      let doctors = getDoctors();
+      let i = doctors.findIndex(d=>d.id==id);
+      if(i==-1) return;
+      doctors[i].desc = document.getElementById(`editDesc${id}`).value.trim();
+      doctors[i].stars = parseInt(document.getElementById(`editStars${id}`).value);
+      doctors[i].note = document.getElementById(`editNote${id}`).value.trim();
+      saveDoctors(doctors);
+      showDoctorsAdmin();
+    }
+    function cancelEditDoctor(id) {
+      let el = document.getElementById(`editBox${id}`);
+      if(el) el.remove();
+    }
+    function deleteDoctor(id) {
+      if(!confirm("هل أنت متأكد من حذف الدكتور؟")) return;
+      let doctors = getDoctors();
+      doctors = doctors.filter(d=>d.id!=id);
+      saveDoctors(doctors);
+      showDoctorsAdmin();
+    }
+
+    // حذف تقييم من الأدمن
+    function renderReviews(reviews, canDelete=false, doctorId=0) {
+      if(!reviews||reviews.length==0) return "<div style='color:#aaa;'>لا يوجد تقييمات بعد.</div>";
+      let html = `<div class="reviews-list">`;
+      reviews.slice().reverse().forEach((rv, idx)=>{
+        html += `<div class="review-item">
+          <b>${rv.user}</b>: ${renderStars(rv.stars)}<br>
+          <span>${rv.text||"-"}</span><br>
+          <span style="color:#888;font-size:0.92em;">${rv.note||""}</span>
+          ${canDelete ? `<button class="review-del-btn" onclick="deleteReview(${doctorId},${reviews.length-1-idx})" title="حذف التقييم">🗑️</button>` : ""}
+        </div>`;
+      });
+      html += "</div>";
+      return html;
+    }
+    function deleteReview(doctorId, reviewIndex) {
+      let doctors = getDoctors();
+      let doc = doctors.find(d=>d.id==doctorId);
+      if(!doc) return;
+      doc.reviews.splice(reviewIndex, 1);
+      // تحديث متوسط النجوم
+      if(doc.reviews.length>0) {
+        doc.stars = Math.round(doc.reviews.reduce((a,b)=>a+b.stars,0)/doc.reviews.length);
+      } else {
+        doc.stars = 0;
+      }
+      saveDoctors(doctors);
+      showDoctorsAdmin();
+    }
+    function renderStars(n) {
+      let s = "";
+      for(let i=0;i<n;i++) s+="⭐";
+      if(n==0) s = "بدون تقييم";
+      return s;
+    }
+
+    // عرض الدكاترة للمستخدمين حسب التخصص والقسم + نموذج تقييم
+    function showDoctorsUser() {
+      let doctors = getDoctors().filter(d=>d.specialty===specialty && d.dept===dept);
+      let html = "";
+      if(doctors.length==0) html = "<div>لا يوجد دكاترة لهذا القسم.</div>";
+      else {
+        doctors.forEach(doc=>{
+          html += `<div class="doctor-item">
+            <b>${doc.name}</b> <span style="color:#8e44ad;font-size:0.95em;">(${doc.dept} - ${doc.specialty})</span>
+            <div class="doctor-stars">${renderStars(doc.stars)}</div>
+            <div><span style="color:#444">شرح:</span> ${doc.desc||"-"}</div>
+            <div><span style="color:#444">ملاحظة:</span> ${doc.note||"-"}</div>
+            <div style="margin-top:10px;">
+              <span style="color:#888;">تقييمات المستخدمين:</span>
+              ${renderReviews(doc.reviews)}
+            </div>
+            <div class="add-review-box">
+              <form onsubmit="addReview(event,${doc.id})">
+                <label>تقييمك (عدد النجوم):</label>
+                <select id="stars${doc.id}" class="stars-select">
+                  <option value="1">⭐</option>
+                  <option value="2">⭐⭐</option>
+                  <option value="3">⭐⭐⭐</option>
+                  <option value="4">⭐⭐⭐⭐</option>
+                  <option value="5">⭐⭐⭐⭐⭐</option>
+                </select><br>
+                <label>شرح/تجربتك:</label><br>
+                <textarea id="text${doc.id}" rows="1" required></textarea><br>
+                <label>ملاحظة (اختياري):</label><br>
+                <input type="text" id="note${doc.id}">
+                <button type="submit">إرسال التقييم</button>
+              </form>
+            </div>
+          </div>`;
+        });
+      }
+      document.getElementById('doctorsUserList').innerHTML = html;
+    }
+    window.addReview = function(e,id){
+      e.preventDefault();
+      const stars = parseInt(document.getElementById(`stars${id}`).value);
+      const text = document.getElementById(`text${id}`).value.trim();
+      const note = document.getElementById(`note${id}`).value.trim();
+      let doctors = getDoctors();
+      let i = doctors.findIndex(d=>d.id==id);
+      if(i==-1) return;
+      doctors[i].reviews = doctors[i].reviews||[];
+      doctors[i].reviews.push({
+        user: user,
+        stars, text, note,
+        date: new Date().toLocaleString()
+      });
+      // تحديث التقييم العام (متوسط)
+      let arr = doctors[i].reviews.map(r=>r.stars);
+      doctors[i].stars = Math.round(arr.reduce((a,b)=>a+b,0) / arr.length);
+      saveDoctors(doctors);
+      showDoctorsUser();
+    }
+
+    // تسجيل خروج الأدمن
+    function logout() {
+      isAdmin = false;
+      user = "";
+      document.getElementById('adminPanel').classList.add('hidden');
+      document.getElementById('loginDiv').classList.remove('hidden');
+    }
+
+    // تحديث نص الترحيب للزوار إذا تم تعديله من الأدمن
+    window.addEventListener('DOMContentLoaded', ()=>{
+      const txt = localStorage.getItem('siteWelcome');
+      if(txt) document.querySelector("#welcome p").textContent = txt;
+
+      // دكاترة علوم الحاسب - الدكتورات (جاهزون للإضافة السريعة)
+      // فقط في أول زيارة: أضيفيهم بسرعة (انسخي كل السطور أدناه في خانة الدفعة)
+      // نصرت - شرحها ممتاز، تربط الشرح بالاختبار وتوضح المهم. أسلوبها مريح ومتفاهمة جداً. الدرجات تعطي حقك بالضبط. من أفضل الدكتورات.
+      // ... (باقي القائمة)
+    });
+  </script>
+</body>
+</html>
